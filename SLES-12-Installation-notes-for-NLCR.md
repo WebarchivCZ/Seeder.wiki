@@ -2,9 +2,11 @@
 There was too much hassle with building Python 2.7 in SLES 11, as there is no repo for Python 2.7. Sticking with SLES 12 is better choice regarding maintainability of server.
 
 ## Prerequisities
-Install also python-devel using zypper/yast 
+Install also python-devel, pcre-devel, zlib-devel, libopenssl-devel using zypper/yast 
 ### Nginx
+Install pcre-devel, zlib-devel, libopenssl-devel using zypper
 Nginx is not part of SLES repository, build it from source: http://nginx.org/en/docs/configure.html with ./configure --prefix=/usr/local/nginx
+
 
 curator00:~ # cat /usr/local/nginx/conf/nginx.conf
 
