@@ -4,7 +4,8 @@ There was too much hassle with building Python 2.7 in SLES 11, as there is no re
 ## Prerequisities
 Install also python-devel, pcre-devel, zlib-devel, libopenssl-devel using zypper/yast 
 ### Nginx
-Install pcre-devel, zlib-devel, libopenssl-devel using zypper
+Install pcre-devel, zlib-devel, libopenssl-devel using zypper/yast.
+
 Nginx is not part of SLES repository, build it from source: http://nginx.org/en/docs/configure.html with ./configure --prefix=/usr/local/nginx
 
 
