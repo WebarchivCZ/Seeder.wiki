@@ -46,7 +46,7 @@ server {
 ### UWSGI
 pip install uwsgi will fail without installed python-devel package.
 
-curator00:~ # cat /usr/local/uwsgi
+curator00:~ # cat /usr/local/etc/uwsgi
 ```
 [uwsgi]
 virtualenv      = /opt/seeder/
@@ -68,17 +68,30 @@ wsgi-file       = /opt/git/Seeder/Seeder/wsgi.py
 ```
 
 ### Supervisor
-curator00:~ # cat /usr/local/supervisor.conf 
+curator00:~ # cat /usr/local/etc/supervisor.conf 
 ```
 [program:seeder]
 user = wwwrun
 command=uwsgi --ini /usr/
 autostart=true
 autorestart=true
-stdout_logfile=<log_path>seeder/uwsgi.log
-stderr_logfile=<log_path>seeder/uwsgi.log
+stdout_logfile=/var/log/seeder/uwsgi.log
+stderr_logfile=/var/log/seeder/uwsgi.log
 redirect_stderr=true
 stopsignal=QUIT
+
+[supervisord]
+logfile=/tmp/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile_maxbytes=50MB        ; (max main logfile bytes b4 rotation;default 50MB)
+logfile_backups=10           ; (num of main logfile rotation backups;default 10)
+loglevel=info                ; (log level;default info; others: debug,warn,trace)
+pidfile=/tmp/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+nodaemon=false               ; (start in foreground if true;default false)
+minfds=1024                  ; (min. avail startup file descriptors;default 1024)
+minprocs=200                 ; (min. avail process descriptors;default 200)
+
+[supervisorctl]
+serverurl=unix:///tmp/supervisor.sock ; use a unix:// URL  for a unix socket
 ```
 
 ### Manet
