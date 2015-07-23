@@ -82,7 +82,6 @@ stopsignal=QUIT
 ### Manet
 Easiest installation seems thru npm package manager which is part of Node.js. Cloning git https://github.com/joyent/node.git a building node.js as defined in README.md. Then just
 ```
-curator00:/opt/git/node # npm install -g slimerjs
 curator00:/opt/git/node # npm install -g phantomjs
 curator00:/opt/git/node # npm install -g manet 
 ```
