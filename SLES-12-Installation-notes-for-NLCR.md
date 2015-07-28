@@ -1,5 +1,8 @@
 # SLES 12 Installation notes for National Library of the Czech Republic
-There was too much hassle with building Python 2.7 in SLES 11, as there is no repo for Python 2.7. Sticking with SLES 12 is better choice regarding maintainability of server.
+
+There was too much hassle with building Python 2.7 in SLES 11 even using virtualenv. SLES 12 use python 2.7 and is generally more up to date. 
+
+Installation is quite simple for anyone experienced with django development. For rest of us is general course to install pip, prepare database server and get npm from node.js build. Install Manet + phantomjs thru npm, install virtualenv thru pip, install rest of required dependencies thru pip into activated virtualenv, test app in django server and configure uwsgi+nginx+supervisor for production deployment.
 
 ## Prerequisities
 Install also python-devel, pcre-devel, zlib-devel, libopenssl-devel using zypper/yast 
