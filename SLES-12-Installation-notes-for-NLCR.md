@@ -2,7 +2,26 @@
 
 There was too much hassle with building Python 2.7 in SLES 11 even using virtualenv. SLES 12 use python 2.7 and is generally more up to date. 
 
-Installation is quite simple for anyone experienced with django development. For rest of us is general course to install pip, prepare database server and get npm from node.js build. Install Manet + phantomjs thru npm, install virtualenv thru pip, install rest of required dependencies thru pip into activated virtualenv, test app in django server and configure uwsgi+nginx+supervisor for production deployment.
+Installation is quite simple for anyone experienced with django development. For rest of us general course is to: 
+
+**pip**
+```  
+zypper install pip // install pip  
+pip install virtualenv // install virtualenv thru pip  
+pip install -r Seeder/requirements.txt // install rest of required dependencies thru pip into activated virtualenv
+```
+**npm**  
+clone node.js from github.com, ./configure, make, make install // build node.js to get npm binary  
+```
+npm install phantomjs Manet // install Seeder dependencies: phantomjs and Manet 
+```
+**Seeder configuration**  
+prepare database server  
+configure Seeder setting  
+test app in django server
+
+**production deployment**  
+configure uwsgi+nginx+supervisor for production deployment.
 
 ## Prerequisities
 Install also python-devel, pcre-devel, zlib-devel, libopenssl-devel using zypper/yast 
